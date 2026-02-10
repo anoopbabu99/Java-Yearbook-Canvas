@@ -1,0 +1,103 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Yearbook</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header><h1>Yearbook Page Builder Lite</h1></header>
+
+  <nav>
+    <button id="btnCreate">Create Page</button>
+    <button id="btnView">View Pages</button>
+  </nav>
+
+  <main>
+    <section id="createView">
+      <h2>Create New Page</h2>
+      
+      <div class="input-group">
+        <label>Page Title:</label>
+        <input id="pageTitleInput" placeholder="e.g. 7th Grade" style="width: 100%; max-width: 400px;">
+      </div>
+
+      <div class="creator-container">
+        
+        <div class="element-form">
+          <h3>Add Element</h3>
+          
+          <div style="margin-bottom: 15px;">
+            <label style="display:block; margin-bottom:5px; font-weight:bold; color:#555;">Type</label>
+            <select id="elType">
+              <option value="text">Text Box</option>
+              <option value="photo">Photo (Image URL)</option> 
+            </select>
+          </div>
+
+          <div style="margin-bottom: 15px;">
+             <label style="display:block; margin-bottom:5px; font-weight:bold; color:#555;">Content</label>
+             <textarea id="elContent" rows="3" placeholder="Enter text or image URL..."></textarea>
+          </div>
+          
+          <div id="addError" class="error-msg"></div>
+
+          <button id="btnStageElement" class="btn-primary">Place on Canvas</button>
+          
+          <div id="stageControls" style="display:none; margin-top:5px;">
+             <button id="btnConfirmElement" class="btn-success" style="margin-bottom:5px;">Fix to Page</button>
+             <button id="btnCancelElement" class="btn-danger">Cancel</button>
+          </div>
+          <div id="liveCoords" class="coords-display" style="display:none;">
+            <div class="coords-inline">
+                <span>X:<input id="inpX" type="number" disabled></span>
+                <span>Y:<input id="inpY" type="number" disabled></span>
+                <span>W:<input id="inpW" type="number" disabled></span>
+                <span>H:<input id="inpH" type="number" disabled></span>
+                <button id="btnEditCoords" class="btn-xs">Edit</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="element-list-container">
+          
+          <div class="preview-header">
+            <h3>Live Preview</h3>
+            
+            <div class="save-group">
+                <span id="saveMsg" style="margin-right: 10px; font-weight: bold; color: green;"></span>
+                <button id="btnSavePage" class="primary-btn">Save Page to Yearbook</button>
+            </div>
+          </div>
+
+          <div id="createCanvasWrapper" class="canvas-wrapper-style">
+            <div id="createCanvas" class="canvas-style"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="viewView" style="display:none;">
+      <h2>View Page</h2>
+      <div class="combobox-container" style="margin-bottom: 20px;">
+        <label>Select Page:</label>
+        <select id="pageSelectDropdown" style="width: 300px; display: inline-block;">
+          <option value="">-- Select a Page --</option>
+        </select>
+        <button id="btnLoadPage" class="primary-btn">Load</button>
+      </div>
+      <div id="pageMeta" class="meta-info"></div>
+      <div id="pageCanvasWrapper" class="canvas-wrapper-style">
+        <div id="pageCanvas" class="canvas-style"></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./dist/main.js"></script>
+  <script type="module" src="./dist/createpage.js"></script>
+  <script type="module" src="./dist/viewpage.js"></script>
+  <script type="module" src="./dist/renderer.js"></script>
+  <script type="module" src="./dist/api.js"></script>
+  <script type="module" src="./dist/types.js"></script>
+</body>
+</html>
